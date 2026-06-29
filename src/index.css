@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+@theme {
+  --color-background: #0a0a0c;
+  --color-panel: rgba(255, 255, 255, 0.03);
+  
+  --color-neon-blue: #3b82f6;
+  --color-neon-yellow: #eab308;
+  --color-neon-red: #ef4444;
+  --color-neon-green: #22c55e;
+  --color-neon-purple: #a855f7;
+
+  --shadow-glow-blue: 0 0 15px rgba(59, 130, 246, 0.5);
+  --shadow-glow-green: 0 0 15px rgba(34, 197, 94, 0.5);
+  --shadow-glow-red: 0 0 15px rgba(239, 68, 68, 0.5);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at top right, #1a1033, #0a0a0c);
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl shadow-xl;
+  }
+  
+  .glass-card {
+    @apply bg-black/40 backdrop-blur-lg border border-white/10 rounded-2xl p-6 transition-all duration-300;
+  }
+
+  .neon-text-blue { 
+    @apply text-neon-blue;
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+  }
+
+  .neon-border-blue {
+    @apply border-neon-blue shadow-glow-blue;
+  }
+  
+  .neon-border-green {
+    @apply border-neon-green shadow-glow-green;
+  }
+  
+  .neon-border-red {
+    @apply border-neon-red shadow-glow-red;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.shake {
+  animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
